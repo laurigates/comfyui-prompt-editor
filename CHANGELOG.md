@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.32](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.31...comfyui-prompt-editor-v0.1.32) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency playwright to v1.65.1 ([#108](https://github.com/laurigates/comfyui-prompt-editor/issues/108)) ([3a791ea](https://github.com/laurigates/comfyui-prompt-editor/commit/3a791ea42160db96e5bc7594641f49d96a26ea39))
+
+
+### Miscellaneous
+
+* **deps:** update dependency virtualenv to v21.14.13 [security] ([#107](https://github.com/laurigates/comfyui-prompt-editor/issues/107)) ([0a7cbbd](https://github.com/laurigates/comfyui-prompt-editor/commit/0a7cbbdf7168264613967158cd41a1e0d3fbed8f))
+
 ## [0.1.31](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.30...comfyui-prompt-editor-v0.1.31) (2026-11-26)
 
 

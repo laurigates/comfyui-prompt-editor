@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.33](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.32...comfyui-prompt-editor-v0.1.33) (2026-12-09)
+
+
+### Miscellaneous
+
+* **claude:** reconcile Claude Code config with the repo baseline ([#112](https://github.com/laurigates/comfyui-prompt-editor/issues/112)) ([260dcb9](https://github.com/laurigates/comfyui-prompt-editor/commit/260dcb96b11f7d057b71a033bd4677c5c4a9064b))
+
 ## [0.1.32](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.31...comfyui-prompt-editor-v0.1.32) (2026-11-30)
 
 

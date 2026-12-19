@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.34](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.33...comfyui-prompt-editor-v0.1.34) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency playwright to v1.65.2 ([#111](https://github.com/laurigates/comfyui-prompt-editor/issues/111)) ([3e91bd0](https://github.com/laurigates/comfyui-prompt-editor/commit/3e91bd088cf0ec2550d4a9ede0f78b5742494e00))
+
+
+### Miscellaneous
+
+* **claude:** reconcile Claude Code config with the repo baseline ([#115](https://github.com/laurigates/comfyui-prompt-editor/issues/115)) ([970f4dc](https://github.com/laurigates/comfyui-prompt-editor/commit/970f4dc03d52feb0f3eabac8603b61379a2479f4))
+* **deps:** lock file maintenance ([#110](https://github.com/laurigates/comfyui-prompt-editor/issues/110)) ([532c1f7](https://github.com/laurigates/comfyui-prompt-editor/commit/532c1f74ea78013ca65e79b049f3c85acfe1bd6b))
+
 ## [0.1.33](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.32...comfyui-prompt-editor-v0.1.33) (2026-12-09)
 
 

@@ -1812,9 +1812,10 @@ export function enhanceNode(node: PromptNode | null): void {
 
   // Does the node have any widget the all-fields editor can edit? The button
   // (and the tap interception) are pointless on a node with nothing to edit
-  // (e.g. a pure image preview / reroute).
+  // (e.g. a pure image preview / reroute). A Power Lora Loader with no rows yet
+  // counts: the editor's ➕ Add LoRA is how a touch user gets the first one.
   const hasEditable = node.widgets.some((w) => classifyEditableWidget(w) !== null);
-  if (!hasEditable) return;
+  if (!hasEditable && !canAddLoraRow(node)) return;
 
   // Strategy A: on text widgets, wrap onPointerDown so tapping the on-canvas
   // sliver opens the all-fields editor focused on THAT widget. Chain the
@@ -1875,7 +1876,13 @@ app.registerExtension({
   },
   // Handle freshly created nodes AND nodes restored from a saved graph.
   async nodeCreated(node: unknown) {
-    enhanceNode(node as PromptNode);
+    const n = node as PromptNode;
+    // rgthree fires nodeCreated from its constructor, BEFORE onNodeCreated adds
+    // the header, spacer and "➕ Add Lora" widgets. A button appended now would
+    // end up in front of those, which breaks the keep-last rule (see
+    // appendButtonWidget). One macrotask later they are all in place.
+    if (canAddLoraRow(n)) setTimeout(() => enhanceNode(n), 0);
+    else enhanceNode(n);
   },
   async loadedGraphNode(node: unknown) {
     enhanceNode(node as PromptNode);

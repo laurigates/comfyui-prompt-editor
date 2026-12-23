@@ -2030,7 +2030,7 @@ function enhanceNode(node) {
   if (!node?.widgets)
     return;
   const hasEditable = node.widgets.some((w) => classifyEditableWidget(w) !== null);
-  if (!hasEditable)
+  if (!hasEditable && !canAddLoraRow(node))
     return;
   for (const w of node.widgets) {
     if (!isTargetWidget(w))
@@ -2065,7 +2065,11 @@ app.registerExtension({
     refreshAllNodes();
   },
   async nodeCreated(node) {
-    enhanceNode(node);
+    const n = node;
+    if (canAddLoraRow(n))
+      setTimeout(() => enhanceNode(n), 0);
+    else
+      enhanceNode(n);
   },
   async loadedGraphNode(node) {
     enhanceNode(node);

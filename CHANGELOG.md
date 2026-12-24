@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.35](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.34...comfyui-prompt-editor-v0.1.35) (2026-12-23)
+
+
+### Miscellaneous
+
+* **deps:** update dependency filelock to v4.3.0 [security] ([#118](https://github.com/laurigates/comfyui-prompt-editor/issues/118)) ([55045c7](https://github.com/laurigates/comfyui-prompt-editor/commit/55045c7e37ea0c9c738d1e212b24c0fb8406e364))
+
 ## [0.1.34](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.33...comfyui-prompt-editor-v0.1.34) (2026-12-18)
 
 

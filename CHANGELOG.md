@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.1.36](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.35...comfyui-prompt-editor-v0.1.36) (2026-12-24)
+
+
+### Bug Fixes
+
+* **lora:** show Edit fields on a freshly dropped Power Lora Loader ([f54417a](https://github.com/laurigates/comfyui-prompt-editor/commit/f54417a8c94efab11c505a3f9f826e50fa6f3053)), refs [#89](https://github.com/laurigates/comfyui-prompt-editor/issues/89)
+
+
+### Miscellaneous
+
+* **deps:** update all non-major dependencies ([#99](https://github.com/laurigates/comfyui-prompt-editor/issues/99)) ([a0a29f7](https://github.com/laurigates/comfyui-prompt-editor/commit/a0a29f7dbc4e7d33c99817ee57b1eb7904a7428c))
+
+## [0.1.35](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.34...comfyui-prompt-editor-v0.1.35) (2026-12-23)
+
+
+### Miscellaneous
+
+* **deps:** update dependency filelock to v4.3.0 [security] ([#118](https://github.com/laurigates/comfyui-prompt-editor/issues/118)) ([55045c7](https://github.com/laurigates/comfyui-prompt-editor/commit/55045c7e37ea0c9c738d1e212b24c0fb8406e364))
+
 ## [0.1.34](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.33...comfyui-prompt-editor-v0.1.34) (2026-12-18)
 
 

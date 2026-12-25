@@ -10,6 +10,7 @@
 //      historically lacked; an empty-modal bug once shipped green because of it.
 import { getModelPickers, openModalShell, registerModelPicker } from "@laurigates/comfy-modal-kit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { app } from "/scripts/app.js";
 import {
   buildField,
   canAddLoraRow,
@@ -199,6 +200,49 @@ const fakeNode = (widgets = []) => {
   };
   return node;
 };
+
+describe("a freshly dropped Power Lora Loader (#89)", () => {
+  // The order real rgthree uses: its constructor fires nodeCreated, and only
+  // then does onNodeCreated add the header, spacer and "➕ Add Lora" widgets.
+  const drop = (widgets) => {
+    const node = fakeNode(widgets);
+    node.addNewLoraWidget = () => undefined;
+    app.extensions.find((e) => e.name === "comfy.prompt-editor").nodeCreated(node);
+    node.widgets = [...(node.widgets ?? []), chrome("header"), chrome("➕ Add Lora")];
+    return node;
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each([
+    ["no widget list yet", undefined],
+    ["an empty widget list", []],
+  ])("gets the button, LAST, when nodeCreated sees %s", (_label, widgets) => {
+    const node = drop(widgets);
+    vi.runAllTimers();
+    expect(node.widgets.map((w) => w.name)).toEqual(["header", "➕ Add Lora", EDIT_LABEL]);
+    expect(node.widgets.at(-1).serialize).toBe(false);
+  });
+
+  it("does not get a second one when loadedGraphNode adds it first", () => {
+    const node = drop([]);
+    enhanceNode(node);
+    vi.runAllTimers();
+    expect(node.widgets.filter((w) => w.name === EDIT_LABEL)).toHaveLength(1);
+  });
+
+  it("CONTROL: a node with nothing to edit and no row factory gets none", () => {
+    const node = fakeNode([chrome("preview")]);
+    app.extensions.find((e) => e.name === "comfy.prompt-editor").nodeCreated(node);
+    vi.runAllTimers();
+    expect(node.widgets.map((w) => w.name)).toEqual(["preview"]);
+  });
+});
 
 describe("the node-level entry-point button", () => {
   it("is appended once, and not duplicated by repeated enhance passes", () => {

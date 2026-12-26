@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.38](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.37...comfyui-prompt-editor-v0.1.38) (2026-12-26)
+
+
+### Miscellaneous
+
+* adopt the shared tooling standard ([#125](https://github.com/laurigates/comfyui-prompt-editor/issues/125)) ([5485c13](https://github.com/laurigates/comfyui-prompt-editor/commit/5485c13969c463d3e47b35edaf5728cae7ee1f71))
+
 ## [0.1.37](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.36...comfyui-prompt-editor-v0.1.37) (2026-12-25)
 
 

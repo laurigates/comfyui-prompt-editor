@@ -31,6 +31,16 @@ assets:
     # when ImageMagick's `identify` is absent (rsvg-convert is the only hard dep).
     command -v identify >/dev/null 2>&1 && { test "$(identify -format '%wx%h/%@' icon.png)" = "400x400/346x346+27+27" || { echo "icon.png off family spec (want 400x400/346x346+27+27)"; exit 1; }; } || true
 
+# Compile the TypeScript source to web/dist/ (committed; CI fails when it is stale).
+[group: "build"]
+build:
+    bun run build
+
+# Remove caches, installed packages and coverage output (web/dist is committed and stays).
+[group: "build"]
+clean:
+    rm -rf node_modules coverage .pytest_cache .ruff_cache .venv
+
 ##########
 # Quality
 ##########
@@ -39,24 +49,35 @@ assets:
 [group: "quality"]
 lint:
     uv run ruff check .
-    npx @biomejs/biome check .
+    uv run ruff format --check .
+    bunx --no-install biome check .
 
 # Auto-format Python + JS/JSON.
 [group: "quality"]
 format:
     uv run ruff format .
     uv run ruff check --fix .
-    npx @biomejs/biome check --write .
+    bunx --no-install biome check --write .
 
 # Run the full test suite (pytest + Vitest) — the local CI gate.
 [group: "quality"]
 test:
     uv run pytest -v
-    npm test
+    bun run test:coverage
+
+# Vitest with the coverage thresholds from vitest.config.js, as CI runs it.
+[group: "quality"]
+coverage:
+    bun run test:coverage
+
+# Dead code, unused exports and unused dependencies.
+[group: "quality"]
+knip:
+    bun run knip
 
 # Lint + test in one shot.
 [group: "quality"]
-check: lint test
+check: lint test knip
 
 ##########
 # Documentation artifacts

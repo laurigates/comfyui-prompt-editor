@@ -52,5 +52,5 @@ Icon = "https://raw.githubusercontent.com/laurigates/comfyui-prompt-editor/main/
 Banner = "https://raw.githubusercontent.com/laurigates/comfyui-prompt-editor/main/banner.png"
 # The built frontend (web/dist/) is emitted by `bun run build` and committed.
 # [tool.comfy] includes makes publish-node-action ship it in the published
-# tarball either way. See ADR-0011.
+# tarball either way. See ADR-0001.
 includes = ["web/dist"]

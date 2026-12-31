@@ -6,6 +6,16 @@ set positional-arguments
 default:
     @just --list
 
+# Compile the TypeScript source to web/dist/ (committed; CI fails when it is stale).
+[group: "build"]
+build:
+    bun run build
+
+# Remove caches, installed packages and coverage output (web/dist is committed and stays).
+[group: "build"]
+clean:
+    rm -rf node_modules coverage .pytest_cache .ruff_cache .venv
+
 ##########
 # Assets
 ##########
@@ -30,16 +40,6 @@ assets:
     # canvas size or a full-bleed tile) — see comfy-registry-lifecycle. Skipped
     # when ImageMagick's `identify` is absent (rsvg-convert is the only hard dep).
     command -v identify >/dev/null 2>&1 && { test "$(identify -format '%wx%h/%@' icon.png)" = "400x400/346x346+27+27" || { echo "icon.png off family spec (want 400x400/346x346+27+27)"; exit 1; }; } || true
-
-# Compile the TypeScript source to web/dist/ (committed; CI fails when it is stale).
-[group: "build"]
-build:
-    bun run build
-
-# Remove caches, installed packages and coverage output (web/dist is committed and stays).
-[group: "build"]
-clean:
-    rm -rf node_modules coverage .pytest_cache .ruff_cache .venv
 
 ##########
 # Quality

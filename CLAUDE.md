@@ -29,7 +29,7 @@ vendored.
 | `web/dist/index.js` | **Generated** ESM build output, but **committed** — see Hard rules. The served extension. |
 | `tsconfig.json` / `knip.json` | TS strict config (`noEmit`); knip dead-code gate. |
 | `pyproject.toml` | Comfy Registry metadata. `[tool.comfy] includes = ["web/dist"]`. `PublisherId` + `version` are the fields you touch. |
-| `.github/workflows/` | `ci.yml` (ruff/biome/typecheck/build/pytest/vitest/gitleaks), `publish.yml` (bun build then auto-publish on version bump), `release-please.yml`. |
+| `.github/workflows/` | `ci.yml` (ruff/biome/typecheck/build/pytest/vitest/gitleaks), `publish.yml` (bun build then publish when a GitHub release is published), `release-please.yml`. |
 | `tests/` | pytest backend suite. `tests/js/` Vitest suite importing the `.ts` source + kit. |
 | `justfile` | `lint`, `format`, `test`, `check` recipes — the local CI gate. |
 | `docs/blueprint/adrs/` | Architecture Decision Records. |
@@ -116,8 +116,8 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8188/extensions/comfyu
 
 ## Releases
 
-Bump `version` in `pyproject.toml` and push to `main` →
-`publish.yml` runs `bun install && bun run build` then
+Merge the release-please PR (it sets `version`) → the published GitHub release
+triggers `publish.yml`, which runs `bun install && bun run build` then
 `Comfy-Org/publish-node-action` publishes to the Comfy Registry (the built
 `web/dist/` is force-shipped via `[tool.comfy] includes`). Requires the
 `REGISTRY_ACCESS_TOKEN` repo secret. Use conventional commits; release-please

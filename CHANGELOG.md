@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.39](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.38...comfyui-prompt-editor-v0.1.39) (2027-01-02)
+
+
+### Miscellaneous
+
+* **deps:** pin dependencies ([#94](https://github.com/laurigates/comfyui-prompt-editor/issues/94)) ([6a978ae](https://github.com/laurigates/comfyui-prompt-editor/commit/6a978ae341bef905e91f5617df81da1597cd2d47))
+
 ## [0.1.38](https://github.com/laurigates/comfyui-prompt-editor/compare/comfyui-prompt-editor-v0.1.37...comfyui-prompt-editor-v0.1.38) (2026-12-26)
 
 
